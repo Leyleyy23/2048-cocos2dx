@@ -176,6 +176,37 @@ void testMoveRight() {
     check(!result.moved, "nothing to move right: not moved");
 }
 
+void testMoveUp() {
+    Board board = makeBoard({{2, 0, 4, 0},
+                             {2, 4, 0, 0},
+                             {0, 4, 4, 8},
+                             {2, 0, 8, 8}});
+    MoveResult result = board.moveUp();
+    checkBoard(board, {{4, 8, 8, 16},
+                       {2, 0, 8, 0},
+                       {0, 0, 0, 0},
+                       {0, 0, 0, 0}}, "move up: tiles");
+    check(result.score == 36, "move up: score is 4 + 8 + 8+16");
+    check(result.moved, "move up: moved");
+
+}
+
+
+void testMoveDown() {
+    Board board = makeBoard({{2, 0, 4, 0},
+                             {2, 4, 0, 0},
+                             {0, 4, 4, 8},
+                             {2, 0, 8, 8}});
+    MoveResult result = board.moveDown();
+    checkBoard(board, {{0, 0, 0, 0},
+                       {0, 0, 0, 0},
+                       {2, 0, 8, 0},
+                       {4, 8, 8, 16}}, "move down: tiles");
+    check(result.score == 36, "move down: score is 4 + 8 + 8 +16");
+    check(result.moved, "move down: moved");
+
+}
+
 int main() {
     testNewBoard();
     testSetAndRead();
@@ -183,6 +214,8 @@ int main() {
     testMoveLeftOneRow();
     testMoveLeftWholeBoard();
     testMoveRight();
+    testMoveUp();
+    testMoveDown();
 
     std::cout << failures << " test(s) failed\n";
     return failures == 0 ? 0 : 1;

@@ -23,10 +23,21 @@ class Board {
         //moves all tiles to the right and merges them 
         MoveResult moveRight();
 
+        //moves all tiles up and merhes them
+        MoveResult moveUp();
+
+        //moves all tiles down and merges them 
+        MoveResult moveDown();
+
     private:
+        //reverses each row
+        void mirrorRows();
+
+        //swaps rows and columns
+        void transpose();
+
         std::vector<std::vector<int>>cells_; 
         //tile values, row by row, 0 means cell has no tile  
         
-        void mirrorRows();
 
 };

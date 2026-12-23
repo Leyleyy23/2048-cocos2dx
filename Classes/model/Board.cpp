@@ -1,6 +1,7 @@
 #include "Board.h"
 #include <stdexcept>
 #include <algorithm> 
+#include <utility>
 
 
 namespace {
@@ -166,4 +167,50 @@ MoveResult Board::moveRight()
     
     return result;
 }
+
+
+//swaps rows and columns so first column becomes first row
+void Board::transpose()
+{
+    for(int row = 0; row < size(); row++)
+     {
+        for(int col = row +1 ; col < size(); col++)
+        {
+            std::swap(cells_.at(row).at(col), cells_.at(col).at(row));
+        }
+     }
+}
+
+
+//move up 
+MoveResult Board::moveUp()
+{
+    //1.transpose, so up  = left
+    transpose();
+
+    //2. move left and store result 
+    MoveResult result = moveLeft();
+
+    //3. transposing again so its up again instead of left 
+    transpose();
+
+    return result;
+}
+
+
+//move down
+MoveResult Board::moveDown()
+{
+    //1.transpose, so down  = right
+    transpose();
+
+    //2. move right and store result 
+    MoveResult result = moveRight();
+
+    //3. transposing again so its down again instead of right 
+    transpose();
+
+    return result;
+}
+
 
