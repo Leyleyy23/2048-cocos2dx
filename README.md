@@ -2,6 +2,15 @@
 
 A 2048 game written in C++ with Cocos2d-x 4.0.
 
+
+## Author
+
+Lea Čurin (student ID 2659090), solo project (group 14)
+
+Note: the commits by `leacu` and `Leyleyy23` are both mine. The setup commit
+was made with my home university email, which is linked to a different GitHub account.
+
+
 ## Environment
 
 - Ubuntu 24.04
