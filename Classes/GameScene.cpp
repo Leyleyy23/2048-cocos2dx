@@ -23,6 +23,7 @@
  ****************************************************************************/
 
 #include "GameScene.h"
+#include "MenuScene.h"
 
 USING_NS_CC;
 
@@ -162,7 +163,7 @@ void GameScene::drawBoard()
 
     if (game_.isGameOver())
     {
-        statusLabel_->setString("Game over! Press R to restart");
+        statusLabel_->setString("Game over! R: restart, M: menu");
     }
     else if (game_.hasWon())
     {
@@ -197,6 +198,10 @@ void GameScene::onKeyPressed(EventKeyboard::KeyCode keyCode, Event* event)
         case EventKeyboard::KeyCode::KEY_R:
             game_.startNewGame();
             break;
+
+        case EventKeyboard::KeyCode::KEY_M:
+            Director::getInstance()->replaceScene(MenuScene::createScene());
+            return; //we are leaving this screen, so no need to draw
 
         default:
             return; //other keys do nothing
