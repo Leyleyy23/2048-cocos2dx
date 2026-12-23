@@ -247,3 +247,25 @@ bool Board::canMove() const
 }
 
 
+//returns biggest number on board
+int Board::maxTile() const
+{
+    int biggest= 0;
+
+    for(int row = 0; row < size(); ++row)
+    {
+        for(int col = 0; col < size(); ++col)
+        {
+
+            if(at(row, col) > biggest)
+            {
+                biggest = at(row, col);
+            }
+        }
+    }
+
+    return biggest;
+    
+}
+
+

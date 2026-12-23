@@ -32,6 +32,9 @@ class Board {
         //tells the game if any move is left, returns true if at least one move is possible
         bool canMove() const;
 
+        //returns the biggest number on the board
+        int maxTile() const;
+
     private:
         //reverses each row
         void mirrorRows();

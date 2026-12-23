@@ -59,11 +59,13 @@ list(APPEND GAME_SOURCE
      Classes/AppDelegate.cpp
      Classes/GameScene.cpp
      Classes/model/Board.cpp
+     Classes/model/ClassicGame.cpp
      )
 list(APPEND GAME_HEADER
      Classes/AppDelegate.h
      Classes/GameScene.h
      Classes/model/Board.h
+     Classes/model/ClassicGame.h
      )
 
 if(ANDROID)
