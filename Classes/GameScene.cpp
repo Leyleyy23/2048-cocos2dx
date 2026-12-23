@@ -86,8 +86,25 @@ bool GameScene::init()
     // create and initialize a label
     
 
+    // light background behind everything
     auto background = LayerColor::create(Color4B(250, 248, 239, 255));
     this->addChild(background, -1);
+
+    // the board
+    boardNode_ = Node::create();
+    boardNode_->setPosition(Vec2(15, 80));
+    this->addChild(boardNode_);
+    drawBoard();
+
+    boardNode_ = Node::create();
+    boardNode_->setPosition(Vec2(15, 80));
+    this->addChild(boardNode_);
+    drawBoard();
+
+    auto listener = EventListenerKeyboard::create();
+    listener->onKeyPressed = CC_CALLBACK_2(GameScene::onKeyPressed, this);
+    _eventDispatcher->addEventListenerWithSceneGraphPriority(listener, this);
+
     return true;
 }
 
@@ -103,4 +120,65 @@ void GameScene::menuCloseCallback(Ref* pSender)
     //_eventDispatcher->dispatchEvent(&customEndEvent);
 
 
+}
+
+void GameScene::drawBoard()
+{
+    boardNode_->removeAllChildren(); //clear the old drawing
+
+    const Board& board = game_.board();
+    const float boardWidth = 450;
+    const float gap = 10;
+    const float cellSize = (boardWidth - gap * (board.size() + 1)) / board.size();
+
+    for (int row = 0; row < board.size(); ++row)
+    {
+        for (int col = 0; col < board.size(); ++col)
+        {
+            float x = gap + col * (cellSize + gap);
+            float y = gap + (board.size() - 1 - row) * (cellSize + gap); //row 0 is at the top
+
+            auto cell = LayerColor::create(Color4B(205, 193, 180, 255), cellSize, cellSize);
+            cell->setPosition(Vec2(x, y));
+            boardNode_->addChild(cell);
+
+            int value = board.at(row, col);
+            if (value != 0)
+            {   
+                auto label = Label::createWithTTF(std::to_string(value), "fonts/Marker Felt.ttf", 40);
+                
+                label->setTextColor(Color4B(119, 110, 101, 255));
+                label->setPosition(Vec2(x + cellSize / 2, y + cellSize / 2)); 
+
+                boardNode_->addChild(label);
+            }
+        }
+    }
+}
+
+void GameScene::onKeyPressed(EventKeyboard::KeyCode keyCode, Event* event)
+{
+    switch (keyCode)
+    {
+        case EventKeyboard::KeyCode::KEY_LEFT_ARROW:
+            game_.move(Direction::Left);
+            break;
+
+        case EventKeyboard::KeyCode::KEY_RIGHT_ARROW:
+            game_.move(Direction::Right);
+            break;
+
+        case EventKeyboard::KeyCode::KEY_UP_ARROW:
+            game_.move(Direction::Up);
+            break;
+
+        case EventKeyboard::KeyCode::KEY_DOWN_ARROW:
+            game_.move(Direction::Down);
+            break;
+
+        default:
+            return; //other keys do nothing
+    }
+
+    drawBoard(); //show the new board
 }
