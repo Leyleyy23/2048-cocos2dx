@@ -1,5 +1,6 @@
 #include "MenuScene.h"
 #include "GameScene.h"
+#include "SaveManager.h"
 
 USING_NS_CC;
 
@@ -43,7 +44,23 @@ bool MenuScene::init()
         Director::getInstance()->end();
     });
 
-    auto menu = Menu::create(playItem, quitItem, nullptr);
+    auto menu = Menu::create();
+
+    // Continue button: only if there is a saved game
+    if (SaveManager::hasSave())
+    {
+        auto continueLabel = Label::createWithTTF("Continue", "fonts/arial.ttf", 40);
+        continueLabel->setTextColor(Color4B(119, 110, 101, 255));
+        
+        auto continueItem = MenuItemLabel::create(continueLabel, [](Ref*) {
+        Director::getInstance()->replaceScene(GameScene::createContinueScene());
+        });
+
+        menu->addChild(continueItem);
+    }
+
+menu->addChild(playItem);
+menu->addChild(quitItem);
 
     menu->alignItemsVerticallyWithPadding(30);
     menu->setPosition(Vec2(240, 280));

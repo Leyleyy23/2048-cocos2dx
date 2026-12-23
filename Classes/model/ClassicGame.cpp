@@ -1,6 +1,8 @@
 #include "ClassicGame.h"
 #include <utility>
 #include <vector>
+#include <ostream>
+#include <istream>
 
 ClassicGame::ClassicGame() : random_(std::random_device{}())
 {
@@ -117,5 +119,56 @@ bool ClassicGame::move(Direction direction)
     addRandomTile();
 
 
+    return true;
+}
+
+void ClassicGame::save(std::ostream& out) const
+{
+    
+    out << board_.size() << " " << score_ << " " << hasWon_ << "\n";
+
+    for (int row = 0; row < board_.size(); ++row)
+    {
+        for (int col = 0; col < board_.size(); ++col)
+        {
+            out << board_.at(row, col) << " ";
+        }
+        out << "\n";
+    }
+}
+
+bool ClassicGame::load(std::istream& in)
+{
+    int size = 0;
+    int score = 0;
+    bool won = false;
+
+    if (!(in >> size >> score >> won))
+    {
+        return false; //file is empty or broken
+    }
+    if (size < 2 || size > 8 || score < 0)
+    {
+        return false; //these numbers make no sense
+    }
+
+    Board loadedBoard(size);
+    for (int row = 0; row < size; ++row)
+    {
+        for (int col = 0; col < size; ++col)
+        {
+            int value = 0;
+            if (!(in >> value) || value < 0)
+            {
+                return false; //a cell is missing or wrong
+            }
+            loadedBoard.set(row, col, value);
+        }
+    }
+
+    //everything was fine so useing the loaded game
+    board_ = loadedBoard;
+    score_ = score;
+    hasWon_ = won;
     return true;
 }

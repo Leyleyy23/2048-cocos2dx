@@ -8,6 +8,9 @@ class GameScene : public cocos2d::Scene
 public:
     static cocos2d::Scene* createScene();
 
+    //opens the saved game
+    static cocos2d::Scene* createContinueScene();
+
     virtual bool init();
 
     // a selector callback

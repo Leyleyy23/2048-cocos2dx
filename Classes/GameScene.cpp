@@ -24,12 +24,25 @@
 
 #include "GameScene.h"
 #include "MenuScene.h"
+#include "SaveManager.h"
 
 USING_NS_CC;
 
 Scene* GameScene::createScene()
 {
     return GameScene::create();
+}
+
+Scene* GameScene::createContinueScene()
+{
+    auto scene = GameScene::create();
+    if (scene != nullptr)
+    {
+        //if this fails, it stays a new game
+        SaveManager::loadGame(scene->game_);
+        scene->drawBoard();
+    }
+    return scene;
 }
 
 // Print useful error message instead of segfaulting when files are not there.
@@ -208,4 +221,14 @@ void GameScene::onKeyPressed(EventKeyboard::KeyCode keyCode, Event* event)
     }
 
     drawBoard(); //show the new board
+
+    //a finished game cant be continued
+    if (game_.isGameOver())
+    {
+        SaveManager::deleteSave();
+    }
+    else
+    {
+        SaveManager::saveGame(game_);
+    }
 }

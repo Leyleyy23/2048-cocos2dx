@@ -61,6 +61,7 @@ list(APPEND GAME_SOURCE
      Classes/model/Board.cpp
      Classes/model/ClassicGame.cpp
      Classes/MenuScene.cpp
+     Classes/SaveManager.cpp
      )
 list(APPEND GAME_HEADER
      Classes/AppDelegate.h
@@ -68,6 +69,7 @@ list(APPEND GAME_HEADER
      Classes/model/Board.h
      Classes/model/ClassicGame.h
     Classes/MenuScene.h
+    Classes/SaveManager.h
      )
 
 if(ANDROID)

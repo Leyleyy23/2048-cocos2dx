@@ -1,6 +1,7 @@
 #pragma once 
 #include <random>
 #include "Board.h"
+#include <iosfwd>
 
 enum class Direction{Left, Right, Up, Down};
 
@@ -24,6 +25,12 @@ class ClassicGame{
         
         //true if no more moves possible 
         bool isGameOver() const;
+
+        //writes the game as text
+        void save(std::ostream& out) const;
+
+        //reads a saved game, returns false if the text is broken
+        bool load(std::istream& in);
 
 private :
     void addRandomTile(); 
