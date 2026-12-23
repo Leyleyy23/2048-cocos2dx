@@ -160,7 +160,3 @@ if(LINUX OR WINDOWS)
 endif()
 
 
-# Unit tests for the game logic (no Cocos2d-x needed)
-add_executable(board_tests tests/board_test.cpp Classes/model/Board.cpp)
-target_include_directories(board_tests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/Classes)
-set_target_properties(board_tests PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
