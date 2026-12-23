@@ -1,8 +1,52 @@
 # 2048-cocos2dx
 
-## Author
+A 2048 game written in C++ with Cocos2d-x 4.0.
 
-Lea Čurin (student ID 2659090), solo project (group 14)
+## Environment
 
-Note: the commits by `leacu` and `Leyleyy23` are both mine. The setup commit
-was made with my home university email, which is linked to a different GitHub account.
+- Ubuntu 24.04
+- GCC 13, CMake 3.28, Python 3
+- Cocos2d-x 4.0 (not included in this repository because of its size)
+
+## Build
+
+1. Install the dependencies:
+
+```bash
+sudo apt-get install build-essential cmake git unzip python-is-python3 \
+  libx11-dev libxmu-dev libglu1-mesa-dev libgl2ps-dev libxi-dev libzip-dev \
+  libpng-dev libcurl4-gnutls-dev libfontconfig1-dev libsqlite3-dev \
+  libglew-dev libssl-dev libgtk-3-dev libglfw3-dev xorg-dev
+```
+
+2. Download Cocos2d-x 4.0 from https://cocos.com/en/cocos2dx-download, unzip it
+   and link it into the project folder as `cocos2d`:
+
+```bash
+ln -s /path/to/cocos2d-x-4.0 cocos2d
+```
+
+3. Build:
+
+```bash
+mkdir build && cd build
+cmake .. -DCMAKE_BUILD_TYPE=Debug -DPYTHON_COMMAND=/usr/bin/python3 \
+  -DCMAKE_CXX_FLAGS="-include cstdint -include memory -include limits -include functional -include algorithm"
+make -j8
+```
+
+The extra `-include` flags are needed because Cocos2d-x 4.0 is older than GCC 13
+and relies on headers that are no longer included automatically.
+`proj.linux/glibc_compat.cpp` adds math functions that the prebuilt Cocos2d-x
+libraries need but newer Ubuntu versions no longer provide.
+
+## Run
+
+```bash
+cd bin/HelloCpp
+./HelloCpp
+```
+
+## Controls
+
+To be added.
