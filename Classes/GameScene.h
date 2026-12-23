@@ -18,8 +18,10 @@ public:
 
 private:
     void drawBoard(); //draws all cells again
+    void onKeyPressed(cocos2d::EventKeyboard::KeyCode keyCode, cocos2d::Event* event); //moves the tiles
 
     ClassicGame game_;                   //the game shown on this screen
     cocos2d::Node* boardNode_ = nullptr; //holds everything drawBoard creates
-    void onKeyPressed(cocos2d::EventKeyboard::KeyCode keyCode, cocos2d::Event* event);
+    cocos2d::Label* scoreLabel_ = nullptr; 
+    cocos2d::Label* statusLabel_ = nullptr;
 };

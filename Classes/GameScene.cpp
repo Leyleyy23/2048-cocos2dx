@@ -82,13 +82,21 @@ bool GameScene::init()
     /////////////////////////////
     // 3. add your codes below...
 
-    // add a label shows "Hello World"
-    // create and initialize a label
-    
-
-    // light background behind everything
+       // light background behind everything
     auto background = LayerColor::create(Color4B(250, 248, 239, 255));
     this->addChild(background, -1);
+
+    // score above the board
+    scoreLabel_ = Label::createWithTTF("", "fonts/arial.ttf", 32);
+    scoreLabel_->setTextColor(Color4B(119, 110, 101, 255));
+    scoreLabel_->setPosition(Vec2(240, 600));
+    this->addChild(scoreLabel_);
+
+    // status text: 2048 reached or game over
+    statusLabel_ = Label::createWithTTF("", "fonts/arial.ttf", 24);
+    statusLabel_->setTextColor(Color4B(200, 80, 50, 255));
+    statusLabel_->setPosition(Vec2(240, 558));
+    this->addChild(statusLabel_);
 
     // the board
     boardNode_ = Node::create();
@@ -96,18 +104,13 @@ bool GameScene::init()
     this->addChild(boardNode_);
     drawBoard();
 
-    boardNode_ = Node::create();
-    boardNode_->setPosition(Vec2(15, 80));
-    this->addChild(boardNode_);
-    drawBoard();
-
+    // call onKeyPressed on every key press
     auto listener = EventListenerKeyboard::create();
     listener->onKeyPressed = CC_CALLBACK_2(GameScene::onKeyPressed, this);
     _eventDispatcher->addEventListenerWithSceneGraphPriority(listener, this);
 
     return true;
 }
-
 
 void GameScene::menuCloseCallback(Ref* pSender)
 {
@@ -154,6 +157,21 @@ void GameScene::drawBoard()
             }
         }
     }
+
+        scoreLabel_->setString("Score: " + std::to_string(game_.score()));
+
+    if (game_.isGameOver())
+    {
+        statusLabel_->setString("Game over! Press R to restart");
+    }
+    else if (game_.hasWon())
+    {
+        statusLabel_->setString("You reached 2048! Keep going");
+    }
+    else
+    {
+        statusLabel_->setString("");
+    }
 }
 
 void GameScene::onKeyPressed(EventKeyboard::KeyCode keyCode, Event* event)
@@ -174,6 +192,10 @@ void GameScene::onKeyPressed(EventKeyboard::KeyCode keyCode, Event* event)
 
         case EventKeyboard::KeyCode::KEY_DOWN_ARROW:
             game_.move(Direction::Down);
+            break;
+
+        case EventKeyboard::KeyCode::KEY_R:
+            game_.startNewGame();
             break;
 
         default:
