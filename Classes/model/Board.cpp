@@ -14,6 +14,87 @@ namespace {
 
         return boardSize; 
     }
+
+
+    //retunrs the row wihtout zeroes
+    std::vector<int> removeZeroes(const std::vector<int>&row)
+    {
+        std::vector<int> tiles;
+
+        for(int value: row) 
+        {
+            if(value != 0)
+            {
+                tiles.push_back(value);
+            }
+        }
+
+        return tiles;
+    }
+
+
+    struct MergeResult {
+        std::vector<int> tiles;  //tiles after merging
+        int score = 0; //points earned
+    };
+
+
+    //merges the same number neighbour tiles form left to right 
+    //and calculates the points
+    MergeResult mergeTiles(const std::vector<int>& tiles)
+    {
+        MergeResult result; 
+
+        //position of tile to currently look at 
+        std::size_t i = 0; 
+
+
+        while(i < tiles.size())
+        {
+            bool hasNext = i +1 < tiles.size();
+
+            if(hasNext && tiles.at(i) == tiles.at(i+1))
+            {
+
+                int doubledvalue = tiles.at(i) *2;
+
+                //the two tiles merge if there is a neighbour and the  neighbour is the same number
+                result.tiles.push_back(doubledvalue);
+                result.score += doubledvalue;
+
+                //moving i by 2 since we merged 2 tiles 
+                i = i +2; 
+            }
+            else 
+            {
+                //the tile stays as is
+                result.tiles.push_back(tiles.at(i));
+                
+                //moving i by 1 since nothing was merged
+                i = i +1;
+            }
+            
+        }
+          return result;
+    }
+
+
+    //moves a whole row to the left (cputting everything together)
+    MergeResult moveRowLeft(const std::vector<int>&row)
+    {
+        //1. remving the zeroes from the row
+        std::vector<int> tiles = removeZeroes(row);
+
+        //2. merging the tiles that are left and storing MergeResult
+         MergeResult result = mergeTiles(tiles);
+
+        // 3. filling result.tiles with zeroes, so original length of row 
+        result.tiles.resize(row.size());
+
+        return result;
+    }
+
+
 } //namespace end
 
 Board::Board(int boardSize) 
