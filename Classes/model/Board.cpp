@@ -116,3 +116,29 @@ void Board::set(int row, int col, int value) {
     cells_.at(row).at(col)= value; //replaces old number in cell 
 }
 
+MoveResult Board::moveLeft()
+{
+
+    MoveResult moveResult; 
+
+    for(std::vector<int>& row: cells_)
+    {
+        MergeResult rowResult = moveRowLeft(row);
+
+        //1. if rowResult.tiles is different form row, set moveResult.moved to true
+        if(rowResult.tiles != row)
+        {
+            moveResult.moved = true;
+        }
+        
+        //2. adding this rows points to moveResult.score
+        moveResult.score += rowResult.score;
+
+        //3. replacing row with rowResult.tiles 
+        row = rowResult.tiles;
+    
+    }
+
+    return moveResult;
+}
+

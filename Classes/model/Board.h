@@ -2,6 +2,12 @@
 #include <vector>
 
 
+struct MoveResult{
+    bool moved = false; //true if at least one tile moved or merged
+    
+    int score = 0; //points for the move/merge 
+};
+
 class Board {
     public: 
         explicit Board(int boardSize = 4);
@@ -10,6 +16,8 @@ class Board {
         int at(int row, int col)const; //returns number at specified row and col
         void set(int row, int col, int value); //sets value into specified row and col
 
+        //moves all tiles to the left and merges them 
+        MoveResult moveLeft(); 
 
     private:
         std::vector<std::vector<int>>cells_; 
