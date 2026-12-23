@@ -214,3 +214,36 @@ MoveResult Board::moveDown()
 }
 
 
+//are there any moves left?
+bool Board::canMove() const
+{
+    for(int row = 0; row < size(); ++row)
+    {
+        for(int col = 0; col < size(); ++col)
+        {
+            //1. if cell = empty , returning true 
+            if(at(row, col) == 0)
+            {
+                return true;
+            }
+
+            //2. if cell to right exists and has same number returning true
+
+            if(col + 1 < size() && at(row, col) == at(row, col +1))
+            {
+                return true;
+            }
+
+
+            //3. if cell  below exists and has same number returning true
+            if(row + 1  < size() && at(row, col) == at(row+ 1, col))
+            {
+                return true;
+            }
+        }
+    }
+
+    return false; 
+}
+
+

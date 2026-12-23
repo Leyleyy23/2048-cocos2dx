@@ -207,6 +207,34 @@ void testMoveDown() {
 
 }
 
+void testCanMove() {
+    // Full board and no equal neighbours: game over.
+    Board gameOver = makeBoard({{2, 4, 2, 4},
+                                {4, 2, 4, 2},
+                                {2, 4, 2, 4},
+                                {4, 2, 4, 2}});
+    check(!gameOver.canMove(), "can move: full board without pairs is game over");
+
+    // Each board below has only one reason why a move is possible.
+    Board emptyCell = makeBoard({{2, 4, 2, 4},
+                                 {4, 2, 4, 2},
+                                 {2, 4, 2, 4},
+                                 {4, 2, 4, 0}});
+    check(emptyCell.canMove(), "can move: one empty cell");
+
+    Board pairInRow = makeBoard({{2, 4, 2, 4},
+                                 {4, 2, 4, 2},
+                                 {2, 4, 2, 4},
+                                 {4, 2, 8, 8}});
+    check(pairInRow.canMove(), "can move: pair side by side");
+
+    Board pairInColumn = makeBoard({{2, 4, 2, 4},
+                                    {4, 2, 4, 2},
+                                    {2, 4, 2, 8},
+                                    {4, 2, 4, 8}});
+    check(pairInColumn.canMove(), "can move: pair one above the other");
+}
+
 int main() {
     testNewBoard();
     testSetAndRead();
@@ -216,6 +244,7 @@ int main() {
     testMoveRight();
     testMoveUp();
     testMoveDown();
+    testCanMove();
 
     std::cout << failures << " test(s) failed\n";
     return failures == 0 ? 0 : 1;

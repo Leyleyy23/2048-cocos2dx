@@ -29,6 +29,9 @@ class Board {
         //moves all tiles down and merges them 
         MoveResult moveDown();
 
+        //tells the game if any move is left, returns true if at least one move is possible
+        bool canMove() const;
+
     private:
         //reverses each row
         void mirrorRows();
