@@ -112,12 +112,77 @@ void testMoveLeftWholeBoard() {
     check(result.moved, "whole board: moved");
 }
 
+// Creates a board from a list of rows, so tests are easy to read.
+Board makeBoard(const std::vector<std::vector<int>>& rows) {
+    const int size = static_cast<int>(rows.size());
+    Board board(size);
+    for (int row = 0; row < size; ++row) {
+        for (int col = 0; col < size; ++col) {
+            board.set(row, col, rows.at(row).at(col));
+        }
+    }
+    return board;
+}
+
+// Checks that every cell of the board has the expected number.
+void checkBoard(const Board& board, const std::vector<std::vector<int>>& expected,
+                const std::string& name) {
+    bool same = true;
+    for (int row = 0; row < board.size(); ++row) {
+        for (int col = 0; col < board.size(); ++col) {
+            if (board.at(row, col) != expected.at(row).at(col)) {
+                same = false;
+            }
+        }
+    }
+    check(same, name);
+}
+
+void testMoveRight() {
+    Board board = makeBoard({{2, 2, 2, 0},
+                             {4, 0, 4, 2},
+                             {2, 2, 2, 2},
+                             {2, 0, 0, 0}});
+    MoveResult result = board.moveRight();
+    checkBoard(board, {{0, 0, 2, 4},
+                       {0, 0, 8, 2},
+                       {0, 0, 4, 4},
+                       {0, 0, 0, 2}}, "move right: tiles");
+    check(result.score == 20, "move right: score is 4 + 8 + 8");
+    check(result.moved, "move right: moved");
+
+    // Tiles only slide: no points, but the board did change.
+    Board sliding = makeBoard({{2, 4, 0, 0},
+                               {0, 0, 0, 0},
+                               {0, 0, 0, 0},
+                               {0, 0, 0, 0}});
+    result = sliding.moveRight();
+    checkBoard(sliding, {{0, 0, 2, 4},
+                         {0, 0, 0, 0},
+                         {0, 0, 0, 0},
+                         {0, 0, 0, 0}}, "slide right: tiles");
+    check(result.score == 0, "slide right: score");
+    check(result.moved, "slide right: moved");
+
+    // Everything is already on the right, so nothing may change.
+    const std::vector<std::vector<int>> stuck = {{0, 0, 2, 4},
+                                                 {2, 4, 2, 4},
+                                                 {0, 0, 0, 8},
+                                                 {0, 0, 0, 0}};
+    Board full = makeBoard(stuck);
+    result = full.moveRight();
+    checkBoard(full, stuck, "nothing to move right: tiles");
+    check(result.score == 0, "nothing to move right: score");
+    check(!result.moved, "nothing to move right: not moved");
+}
+
 int main() {
     testNewBoard();
     testSetAndRead();
     testInvalidSize();
     testMoveLeftOneRow();
     testMoveLeftWholeBoard();
+    testMoveRight();
 
     std::cout << failures << " test(s) failed\n";
     return failures == 0 ? 0 : 1;

@@ -1,5 +1,7 @@
 #include "Board.h"
 #include <stdexcept>
+#include <algorithm> 
+
 
 namespace {
 
@@ -140,5 +142,28 @@ MoveResult Board::moveLeft()
     }
 
     return moveResult;
+}
+
+
+//reverses every row into reverse order 
+void Board::mirrorRows()
+{
+    for (std::vector<int>& row: cells_)
+    {
+        std::reverse(row.begin(), row.end());
+    }
+}
+
+
+MoveResult Board::moveRight()
+{
+    //1. right becomes left
+    mirrorRows(); 
+    //2. use the existing rules                  
+    MoveResult result = moveLeft(); 
+    //3. mirroring again in order to get the original direction back
+    mirrorRows();  
+    
+    return result;
 }
 

@@ -8,6 +8,7 @@ struct MoveResult{
     int score = 0; //points for the move/merge 
 };
 
+
 class Board {
     public: 
         explicit Board(int boardSize = 4);
@@ -19,8 +20,13 @@ class Board {
         //moves all tiles to the left and merges them 
         MoveResult moveLeft(); 
 
+        //moves all tiles to the right and merges them 
+        MoveResult moveRight();
+
     private:
         std::vector<std::vector<int>>cells_; 
-        //tile values, row by row, 0 means cell has no tile   
+        //tile values, row by row, 0 means cell has no tile  
+        
+        void mirrorRows();
 
 };
