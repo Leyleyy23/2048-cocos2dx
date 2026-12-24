@@ -18,8 +18,6 @@ public:
 
     virtual bool init();
 
-    // a selector callback
-    void menuCloseCallback(cocos2d::Ref* pSender);
 
     // implement the "static create()" method manually
     CREATE_FUNC(GameScene);
@@ -27,6 +25,10 @@ public:
 private:
     //draws all cells again 
     void drawBoard(); 
+
+    //sets the score and status texts
+    void updateTexts(); 
+
     void onKeyPressed(cocos2d::EventKeyboard::KeyCode keyCode, cocos2d::Event* event); //moves the tiles
 
     //game is shown on this screen 
