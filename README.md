@@ -1,7 +1,14 @@
 # 2048-cocos2dx
 
-A 2048 game written in C++ with Cocos2d-x 4.0.
 
+**Platform note:** This project was developed, built and tested on
+**Ubuntu 24.04 (64-bit)**. The submitted executable is a Linux program and does not run on Windows.
+
+
+A 2048 game written in C++ with Cocos2d-x 4.0. It has a classic mode with
+random tiles and a challenge mode with fixed boards, a target tile and a move
+limit. An unfinished classic game is saved automatically, and the best 10
+scores are kept in a local leaderboard.
 
 ## Author
 
@@ -58,4 +65,22 @@ cd bin/HelloCpp
 
 ## Controls
 
-To be added.
+| Key | Action |
+|---|---|
+| Arrow keys | Move the tiles |
+| R | Restart the game or level |
+| M | Back to the menu |
+| Mouse | Click the menu buttons |
+
+
+## Tests
+
+The game logic does not depend on Cocos2d-x, so the tests run without it.
+From the project folder:
+
+```bash
+g++ -std=c++11 Tests/board_test.cpp Classes/model/Board.cpp -o board_test && ./board_test
+g++ -std=c++11 Tests/challenge_test.cpp Classes/model/*.cpp -o challenge_test && ./challenge_test
+```
+
+Both programs should end with `0 test(s) failed`.

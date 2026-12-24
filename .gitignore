@@ -1,2 +1,4 @@
 cocos2d
 build/
+/board_test
+/challenge_test
