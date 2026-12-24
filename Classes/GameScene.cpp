@@ -25,6 +25,7 @@
 #include "GameScene.h"
 #include "MenuScene.h"
 #include "SaveManager.h"
+#include "Leaderboard.h"
 
 USING_NS_CC;
 
@@ -188,44 +189,47 @@ void GameScene::drawBoard()
     }
 }
 
+
 void GameScene::onKeyPressed(EventKeyboard::KeyCode keyCode, Event* event)
 {
+    bool changed = false; //true if this key changed the game
+
     switch (keyCode)
     {
         case EventKeyboard::KeyCode::KEY_LEFT_ARROW:
-            game_.move(Direction::Left);
+            changed = game_.move(Direction::Left);
             break;
-
         case EventKeyboard::KeyCode::KEY_RIGHT_ARROW:
-            game_.move(Direction::Right);
+            changed = game_.move(Direction::Right);
             break;
-
         case EventKeyboard::KeyCode::KEY_UP_ARROW:
-            game_.move(Direction::Up);
+            changed = game_.move(Direction::Up);
             break;
-
         case EventKeyboard::KeyCode::KEY_DOWN_ARROW:
-            game_.move(Direction::Down);
+            changed = game_.move(Direction::Down);
             break;
-
         case EventKeyboard::KeyCode::KEY_R:
             game_.startNewGame();
+            changed = true;
             break;
-
         case EventKeyboard::KeyCode::KEY_M:
             Director::getInstance()->replaceScene(MenuScene::createScene());
-            return; //we are leaving this screen, so no need to draw
-
+            return;
         default:
             return; //other keys do nothing
     }
 
-    drawBoard(); //show the new board
+    if (!changed)
+    {
+        return; //nothing to draw or save
+    }
 
-    //a finished game cant be continued
+    drawBoard();
+
     if (game_.isGameOver())
     {
-        SaveManager::deleteSave();
+        Leaderboard::addScore(game_.score()); //only finished games count
+        SaveManager::deleteSave();            //nothing left to continue
     }
     else
     {

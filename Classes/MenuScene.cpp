@@ -1,6 +1,7 @@
 #include "MenuScene.h"
 #include "GameScene.h"
 #include "SaveManager.h"
+#include "LeaderboardScene.h"
 
 USING_NS_CC;
 
@@ -60,6 +61,15 @@ bool MenuScene::init()
     }
 
 menu->addChild(playItem);
+
+auto scoresLabel = Label::createWithTTF("Best Scores", "fonts/arial.ttf", 40);
+scoresLabel->setTextColor(Color4B(119, 110, 101, 255));
+
+auto scoresItem = MenuItemLabel::create(scoresLabel, [](Ref*) {
+    Director::getInstance()->replaceScene(LeaderboardScene::createScene());
+});
+menu->addChild(scoresItem);
+
 menu->addChild(quitItem);
 
     menu->alignItemsVerticallyWithPadding(30);
