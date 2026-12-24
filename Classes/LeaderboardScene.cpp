@@ -1,9 +1,7 @@
 #include "LeaderboardScene.h"
 
-#include "GameScene.h"
 #include "Leaderboard.h"
 #include "MenuScene.h"
-#include "SaveManager.h"
 
 USING_NS_CC;
 

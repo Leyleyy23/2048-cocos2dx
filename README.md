@@ -59,8 +59,8 @@ libraries need but newer Ubuntu versions no longer provide.
 ## Run
 
 ```bash
-cd bin/HelloCpp
-./HelloCpp
+cd bin/Game2048
+./Game2048
 ```
 
 ## Controls
