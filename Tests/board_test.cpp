@@ -1,4 +1,4 @@
-//This file was written with the assitance of Claude Opus 5.6, checked manually for correctness 
+// This file was written with the assitance of Claude Opus 5.6, checked manually for correctness
 
 #include "../Classes/model/Board.h"
 
@@ -10,23 +10,31 @@
 int failures = 0;
 
 // Prints PASSED or FAILED, so we don't repeat the if/else in every test.
-void check(bool condition, const std::string& name) {
-    if (condition) {
+void check(bool condition, const std::string& name)
+{
+    if (condition)
+    {
         std::cout << "PASSED: " << name << "\n";
-    } else {
+    }
+    else
+    {
         std::cout << "FAILED: " << name << "\n";
         ++failures;
     }
 }
 
-void testNewBoard() {
+void testNewBoard()
+{
     Board board;
     check(board.size() == 4, "default board has size 4");
 
     bool allZero = true;
-    for (int row = 0; row < board.size(); ++row) {
-        for (int col = 0; col < board.size(); ++col) {
-            if (board.at(row, col) != 0) {
+    for (int row = 0; row < board.size(); ++row)
+    {
+        for (int col = 0; col < board.size(); ++col)
+        {
+            if (board.at(row, col) != 0)
+            {
                 allZero = false;
             }
         }
@@ -34,19 +42,25 @@ void testNewBoard() {
     check(allZero, "new board is empty");
 }
 
-void testSetAndRead() {
+void testSetAndRead()
+{
     Board board;
     board.set(0, 1, 2);
     check(board.at(0, 1) == 2, "a number that was set can be read back");
     check(board.at(1, 0) == 0, "other cells stay empty");
 }
 
-void testInvalidSize() {
-    for (int badSize : {-3, 0, 1}) {
+void testInvalidSize()
+{
+    for (int badSize : {-3, 0, 1})
+    {
         bool thrown = false;
-        try {
+        try
+        {
             Board board(badSize);
-        } catch (const std::invalid_argument&) {
+        }
+        catch (const std::invalid_argument&)
+        {
             thrown = true;
         }
         check(thrown, "size " + std::to_string(badSize) + " throws invalid_argument");
@@ -56,21 +70,24 @@ void testInvalidSize() {
     check(smallest.size() == 2, "size 2 is allowed");
 }
 
-
 // Puts one row on the top of a new board, moves left and compares everything.
-void checkMoveLeft(const std::vector<int>& before, const std::vector<int>& after,
-                   int expectedScore, bool expectedMoved, const std::string& name) {
+void checkMoveLeft(const std::vector<int>& before, const std::vector<int>& after, int expectedScore,
+                   bool expectedMoved, const std::string& name)
+{
     const int size = static_cast<int>(before.size());
     Board board(size);
-    for (int col = 0; col < size; ++col) {
+    for (int col = 0; col < size; ++col)
+    {
         board.set(0, col, before.at(col));
     }
 
     MoveResult result = board.moveLeft();
 
     bool sameTiles = true;
-    for (int col = 0; col < size; ++col) {
-        if (board.at(0, col) != after.at(col)) {
+    for (int col = 0; col < size; ++col)
+    {
+        if (board.at(0, col) != after.at(col))
+        {
             sameTiles = false;
         }
     }
@@ -79,7 +96,8 @@ void checkMoveLeft(const std::vector<int>& before, const std::vector<int>& after
     check(result.moved == expectedMoved, name + ": moved");
 }
 
-void testMoveLeftOneRow() {
+void testMoveLeftOneRow()
+{
     checkMoveLeft({2, 0, 0, 2}, {4, 0, 0, 0}, 4, true, "merge across a gap");
     checkMoveLeft({2, 2, 2, 0}, {4, 2, 0, 0}, 4, true, "three equal tiles");
     checkMoveLeft({2, 2, 2, 2}, {4, 4, 0, 0}, 8, true, "two merges in one row");
@@ -92,7 +110,8 @@ void testMoveLeftOneRow() {
 }
 
 // Several rows at once: the points add up, and one moving row is enough.
-void testMoveLeftWholeBoard() {
+void testMoveLeftWholeBoard()
+{
     Board board;
     board.set(0, 0, 2);
     board.set(0, 1, 2);
@@ -113,11 +132,14 @@ void testMoveLeftWholeBoard() {
 }
 
 // Creates a board from a list of rows, so tests are easy to read.
-Board makeBoard(const std::vector<std::vector<int>>& rows) {
+Board makeBoard(const std::vector<std::vector<int>>& rows)
+{
     const int size = static_cast<int>(rows.size());
     Board board(size);
-    for (int row = 0; row < size; ++row) {
-        for (int col = 0; col < size; ++col) {
+    for (int row = 0; row < size; ++row)
+    {
+        for (int col = 0; col < size; ++col)
+        {
             board.set(row, col, rows.at(row).at(col));
         }
     }
@@ -126,17 +148,23 @@ Board makeBoard(const std::vector<std::vector<int>>& rows) {
 
 // Checks that every cell of the board has the expected number.
 void checkBoard(const Board& board, const std::vector<std::vector<int>>& expected,
-                const std::string& name) {
+                const std::string& name)
+{
     bool same = true;
-    for (int row = 0; row < board.size(); ++row) {
-        for (int col = 0; col < board.size(); ++col) {
-            if (board.at(row, col) != expected.at(row).at(col)) {
+    for (int row = 0; row < board.size(); ++row)
+    {
+        for (int col = 0; col < board.size(); ++col)
+        {
+            if (board.at(row, col) != expected.at(row).at(col))
+            {
                 same = false;
             }
         }
     }
     check(same, name);
 }
+
+// clang-format off
 
 void testMoveRight() {
     Board board = makeBoard({{2, 2, 2, 0},
@@ -235,7 +263,10 @@ void testCanMove() {
     check(pairInColumn.canMove(), "can move: pair one above the other");
 }
 
-int main() {
+// clang-format on
+
+int main()
+{
     testNewBoard();
     testSetAndRead();
     testInvalidSize();

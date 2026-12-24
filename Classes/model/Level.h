@@ -2,8 +2,8 @@
 #include <string>
 #include <vector>
 
-//one challenge: a fixed board, a target and a move limit
-struct Level 
+// one challenge: a fixed board, a target and a move limit
+struct Level
 {
     std::string name;
     std::vector<std::vector<int>> cells;
@@ -11,6 +11,7 @@ struct Level
     int moveLimit;
 };
 
+// clang-format off
 //the built-in challenges
 inline std::vector<Level> builtInLevels()
 {
@@ -27,3 +28,4 @@ inline std::vector<Level> builtInLevels()
                      { 4, 16, 0, 2}}, 64, 6}
     };
 }
+// clang-format on

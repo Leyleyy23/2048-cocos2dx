@@ -1,20 +1,23 @@
-//This file was written with the assistance of Claude Opus 5.6, checked manually for correctness
-
-#include "../Classes/model/ChallengeGame.h"
+// This file was written with the assistance of Claude Opus 5.6, checked manually for correctness
 
 #include <iostream>
 #include <string>
 
+#include "../Classes/model/ChallengeGame.h"
+
 int failures = 0;
 
-void check(bool condition, const std::string& name) {
+void check(bool condition, const std::string& name)
+{
     std::cout << (condition ? "PASSED: " : "FAILED: ") << name << "\n";
-    if (!condition) {
+    if (!condition)
+    {
         ++failures;
     }
 }
 
-int main() {
+int main()
+{
     // Level 1: left, left, left, up
     ChallengeGame first(builtInLevels().at(0));
     first.move(Direction::Left);
