@@ -2,6 +2,7 @@
 
 #include "cocos2d.h"
 #include "model/ClassicGame.h"
+#include <memory>
 
 class GameScene : public cocos2d::Scene
 {
@@ -20,11 +21,17 @@ public:
     CREATE_FUNC(GameScene);
 
 private:
-    void drawBoard(); //draws all cells again
+    //draws all cells again 
+    void drawBoard(); 
     void onKeyPressed(cocos2d::EventKeyboard::KeyCode keyCode, cocos2d::Event* event); //moves the tiles
 
-    ClassicGame game_;                   //the game shown on this screen
-    cocos2d::Node* boardNode_ = nullptr; //holds everything drawBoard creates
+    //game is shown on this screen 
+    std::unique_ptr<Game> game_;
+    //same game but only set in classic mode 
+    ClassicGame* classic_ = nullptr;
+
+    //holds everything drawBoard creates
+    cocos2d::Node* boardNode_ = nullptr;
     cocos2d::Label* scoreLabel_ = nullptr; 
     cocos2d::Label* statusLabel_ = nullptr;
 };

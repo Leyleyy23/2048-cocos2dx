@@ -40,7 +40,7 @@ Scene* GameScene::createContinueScene()
     if (scene != nullptr)
     {
         //if this fails, it stays a new game
-        SaveManager::loadGame(scene->game_);
+        SaveManager::loadGame(*scene->classic_);
         scene->drawBoard();
     }
     return scene;
@@ -113,6 +113,10 @@ bool GameScene::init()
     statusLabel_->setPosition(Vec2(240, 558));
     this->addChild(statusLabel_);
 
+    //starting with a classic game 
+    classic_ = new ClassicGame(); 
+    game_.reset(classic_);
+
     // the board
     boardNode_ = Node::create();
     boardNode_->setPosition(Vec2(15, 80));
@@ -134,7 +138,7 @@ void GameScene::menuCloseCallback(Ref* pSender)
 
     /*To navigate back to native iOS screen(if present) without quitting the application  ,do not use Director::getInstance()->end() as given above,instead trigger a custom event created in RootViewController.mm as below*/
 
-    //EventCustom customEndEvent("game_scene_close_event");
+    //EventCustom customEndEvent("game_->scene_close_event");
     //_eventDispatcher->dispatchEvent(&customEndEvent);
 
 
@@ -144,7 +148,7 @@ void GameScene::drawBoard()
 {
     boardNode_->removeAllChildren(); //clear the old drawing
 
-    const Board& board = game_.board();
+    const Board& board = game_->board();
     const float boardWidth = 450;
     const float gap = 10;
     const float cellSize = (boardWidth - gap * (board.size() + 1)) / board.size();
@@ -173,13 +177,13 @@ void GameScene::drawBoard()
         }
     }
 
-        scoreLabel_->setString("Score: " + std::to_string(game_.score()));
+        scoreLabel_->setString("Score: " + std::to_string(game_->score()));
 
-    if (game_.isGameOver())
+    if (game_->isGameOver())
     {
         statusLabel_->setString("Game over! R: restart, M: menu");
     }
-    else if (game_.hasWon())
+    else if (game_->hasWon())
     {
         statusLabel_->setString("You reached 2048! Keep going");
     }
@@ -197,19 +201,19 @@ void GameScene::onKeyPressed(EventKeyboard::KeyCode keyCode, Event* event)
     switch (keyCode)
     {
         case EventKeyboard::KeyCode::KEY_LEFT_ARROW:
-            changed = game_.move(Direction::Left);
+            changed = game_->move(Direction::Left);
             break;
         case EventKeyboard::KeyCode::KEY_RIGHT_ARROW:
-            changed = game_.move(Direction::Right);
+            changed = game_->move(Direction::Right);
             break;
         case EventKeyboard::KeyCode::KEY_UP_ARROW:
-            changed = game_.move(Direction::Up);
+            changed = game_->move(Direction::Up);
             break;
         case EventKeyboard::KeyCode::KEY_DOWN_ARROW:
-            changed = game_.move(Direction::Down);
+            changed = game_->move(Direction::Down);
             break;
         case EventKeyboard::KeyCode::KEY_R:
-            game_.startNewGame();
+            game_->startNewGame();
             changed = true;
             break;
         case EventKeyboard::KeyCode::KEY_M:
@@ -226,13 +230,13 @@ void GameScene::onKeyPressed(EventKeyboard::KeyCode keyCode, Event* event)
 
     drawBoard();
 
-    if (game_.isGameOver())
+    if (game_->isGameOver())
     {
-        Leaderboard::addScore(game_.score()); //only finished games count
+        Leaderboard::addScore(game_->score()); //only finished games count
         SaveManager::deleteSave();            //nothing left to continue
     }
     else
     {
-        SaveManager::saveGame(game_);
+        SaveManager::saveGame(*classic_);
     }
 }
