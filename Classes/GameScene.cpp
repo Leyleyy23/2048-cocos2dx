@@ -93,6 +93,14 @@ bool GameScene::init()
     statusLabel_->setPosition(Vec2(240, 558));
     this->addChild(statusLabel_);
 
+    //  hint for the keys below the board
+    auto hintLabel = Label::createWithTTF("Arrows: move   R: restart   M: menu", "fonts/arial.ttf", 18);
+    
+    hintLabel->setTextColor(Color4B(119, 110, 101, 255));
+    hintLabel->setPosition(Vec2(240, 45));
+    
+    this->addChild(hintLabel);
+
     //starting with a classic game 
     classic_ = new ClassicGame(); 
     game_.reset(classic_);
