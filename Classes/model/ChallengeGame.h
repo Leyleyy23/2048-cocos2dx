@@ -2,8 +2,9 @@
 #include "Game.h"
 #include "Level.h"
 
-//challenge mode: fixed board, target tile and move limit, no random tiles
-class ChallengeGame : public Game {
+// challenge mode: fixed board, target tile and move limit, no random tiles
+class ChallengeGame : public Game
+{
 public:
     explicit ChallengeGame(const Level& level);
 

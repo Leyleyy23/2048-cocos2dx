@@ -1,23 +1,15 @@
 #include "ClassicGame.h"
+
+#include <istream>
+#include <ostream>
 #include <utility>
 #include <vector>
-#include <ostream>
-#include <istream>
 
-ClassicGame::ClassicGame() : random_(std::random_device{}())
-{
-    startNewGame();
-}
+ClassicGame::ClassicGame() : random_(std::random_device{}()) { startNewGame(); }
 
-bool ClassicGame::hasWon() const
-{
-    return hasWon_;
-}
+bool ClassicGame::hasWon() const { return hasWon_; }
 
-bool ClassicGame::isGameOver() const
-{
-    return ! board_.canMove();
-}
+bool ClassicGame::isGameOver() const { return !board_.canMove(); }
 
 void ClassicGame::startNewGame()
 {
@@ -31,46 +23,41 @@ void ClassicGame::startNewGame()
 
 void ClassicGame::addRandomTile()
 {
-    //row and col of each empty cell
+    // row and col of each empty cell
     std::vector<std::pair<int, int>> emptyCells;
 
-
-    //going through each row and cooll and if cell is empty, adding to the list
-    for(int row = 0; row < board_.size(); ++row)
+    // going through each row and cooll and if cell is empty, adding to the list
+    for (int row = 0; row < board_.size(); ++row)
     {
-        for(int col = 0; col < board_.size(); ++col)
+        for (int col = 0; col < board_.size(); ++col)
         {
-            if(board_.at(row, col) == 0)
+            if (board_.at(row, col) == 0)
             {
-                //adding position to the list
+                // adding position to the list
                 emptyCells.push_back({row, col});
             }
         }
     }
 
-
-    //if theres no more space left
+    // if theres no more space left
     if (emptyCells.empty())
     {
         return;
     }
 
-    //picks one of the empty cells random
+    // picks one of the empty cells random
     std::uniform_int_distribution<int> pickCell(0, static_cast<int>(emptyCells.size()) - 1);
     std::pair<int, int> cell = emptyCells.at(pickCell(random_));
 
-
-    //a number from 1 to 10: 1 gives a 4 everything else gives a 2
+    // a number from 1 to 10: 1 gives a 4 everything else gives a 2
     std::uniform_int_distribution<int> pickValue(1, 10);
-    int value = pickValue(random_) ==1 ? 4 : 2;
+    int value = pickValue(random_) == 1 ? 4 : 2;
 
     board_.set(cell.first, cell.second, value);
 }
 
-
 void ClassicGame::save(std::ostream& out) const
 {
-    
     out << board_.size() << " " << score_ << " " << hasWon_ << "\n";
 
     for (int row = 0; row < board_.size(); ++row)
@@ -91,11 +78,11 @@ bool ClassicGame::load(std::istream& in)
 
     if (!(in >> size >> score >> won))
     {
-        return false; //file is empty or broken
+        return false;  // file is empty or broken
     }
     if (size < 2 || size > 8 || score < 0)
     {
-        return false; //these numbers make no sense
+        return false;  // these numbers make no sense
     }
 
     Board loadedBoard(size);
@@ -106,13 +93,13 @@ bool ClassicGame::load(std::istream& in)
             int value = 0;
             if (!(in >> value) || value < 0)
             {
-                return false; //a cell is missing or wrong
+                return false;  // a cell is missing or wrong
             }
             loadedBoard.set(row, col, value);
         }
     }
 
-    //everything was fine so useing the loaded game
+    // everything was fine so useing the loaded game
     board_ = loadedBoard;
     score_ = score;
     hasWon_ = won;

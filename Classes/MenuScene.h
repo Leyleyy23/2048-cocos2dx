@@ -2,7 +2,7 @@
 
 #include "cocos2d.h"
 
-//the first screen: start a game or quit
+// the first screen: start a game or quit
 class MenuScene : public cocos2d::Scene
 {
 public:

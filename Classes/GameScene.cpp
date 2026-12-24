@@ -1,18 +1,18 @@
 /****************************************************************************
  Copyright (c) 2017-2018 Xiamen Yaji Software Co., Ltd.
- 
+
  http://www.cocos2d-x.org
- 
+
  Permission is hereby granted, free of charge, to any person obtaining a copy
  of this software and associated documentation files (the "Software"), to deal
  in the Software without restriction, including without limitation the rights
  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
  copies of the Software, and to permit persons to whom the Software is
  furnished to do so, subject to the following conditions:
- 
+
  The above copyright notice and this permission notice shall be included in
  all copies or substantial portions of the Software.
- 
+
  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
@@ -23,61 +23,54 @@
  ****************************************************************************/
 
 #include "GameScene.h"
+
+#include "Leaderboard.h"
 #include "MenuScene.h"
 #include "SaveManager.h"
-#include "Leaderboard.h"
 
 USING_NS_CC;
 
-Scene* GameScene::createScene()
-{
-    return GameScene::create();
-}
+Scene* GameScene::createScene() { return GameScene::create(); }
 
 Scene* GameScene::createContinueScene()
 {
     auto scene = GameScene::create();
     if (scene != nullptr)
     {
-        //if this fails, it stays a new game
+        // if this fails, it stays a new game
         SaveManager::loadGame(*scene->classic_);
         scene->drawBoard();
     }
     return scene;
 }
 
-
 Scene* GameScene::createChallengeScene(const Level& level)
 {
     auto scene = GameScene::create();
-    
+
     if (scene != nullptr)
     {
-        //not a classi cgame
+        // not a classi cgame
         scene->classic_ = nullptr;
 
         scene->challenge_ = new ChallengeGame(level);
 
-        //show challange instead of classic game
+        // show challange instead of classic game
         scene->game_.reset(scene->challenge_);
         scene->drawBoard();
     }
     return scene;
 }
 
-
-
 bool GameScene::init()
 {
-
-    //builds screen once
-    if ( !Scene::init() )
+    // builds screen once
+    if (!Scene::init())
     {
         return false;
     }
 
-
-     // light background behind everything
+    // light background behind everything
     auto background = LayerColor::create(Color4B(250, 248, 239, 255));
     this->addChild(background, -1);
 
@@ -94,15 +87,16 @@ bool GameScene::init()
     this->addChild(statusLabel_);
 
     //  hint for the keys below the board
-    auto hintLabel = Label::createWithTTF("Arrows: move   R: restart   M: menu", "fonts/arial.ttf", 18);
-    
+    auto hintLabel =
+        Label::createWithTTF("Arrows: move   R: restart   M: menu", "fonts/arial.ttf", 18);
+
     hintLabel->setTextColor(Color4B(119, 110, 101, 255));
     hintLabel->setPosition(Vec2(240, 45));
-    
+
     this->addChild(hintLabel);
 
-    //starting with a classic game 
-    classic_ = new ClassicGame(); 
+    // starting with a classic game
+    classic_ = new ClassicGame();
     game_.reset(classic_);
 
     // the board
@@ -119,10 +113,9 @@ bool GameScene::init()
     return true;
 }
 
-
 void GameScene::drawBoard()
 {
-    boardNode_->removeAllChildren(); //clear the old drawing
+    boardNode_->removeAllChildren();  // clear the old drawing
 
     const Board& board = game_->board();
     const float boardWidth = 450;
@@ -134,7 +127,7 @@ void GameScene::drawBoard()
         for (int col = 0; col < board.size(); ++col)
         {
             float x = gap + col * (cellSize + gap);
-            float y = gap + (board.size() - 1 - row) * (cellSize + gap); //row 0 is at the top
+            float y = gap + (board.size() - 1 - row) * (cellSize + gap);  // row 0 is at the top
 
             auto cell = LayerColor::create(Color4B(205, 193, 180, 255), cellSize, cellSize);
             cell->setPosition(Vec2(x, y));
@@ -142,27 +135,27 @@ void GameScene::drawBoard()
 
             int value = board.at(row, col);
             if (value != 0)
-            {   
-                auto label = Label::createWithTTF(std::to_string(value), "fonts/Marker Felt.ttf", 40);
-                
+            {
+                auto label =
+                    Label::createWithTTF(std::to_string(value), "fonts/Marker Felt.ttf", 40);
+
                 label->setTextColor(Color4B(119, 110, 101, 255));
-                label->setPosition(Vec2(x + cellSize / 2, y + cellSize / 2)); 
+                label->setPosition(Vec2(x + cellSize / 2, y + cellSize / 2));
 
                 boardNode_->addChild(label);
             }
         }
     }
 
-
-        updateTexts();
+    updateTexts();
 }
 
-//sets the score and status texts above the board
+// sets the score and status texts above the board
 void GameScene::updateTexts()
 {
     if (challenge_ != nullptr)
     {
-        //challenge mode: target and moves left
+        // challenge mode: target and moves left
         scoreLabel_->setString("Target: " + std::to_string(challenge_->level().target) +
                                "   Moves left: " + std::to_string(challenge_->movesLeft()));
 
@@ -181,7 +174,7 @@ void GameScene::updateTexts()
     }
     else
     {
-        //classic mode: score and game status
+        // classic mode: score and game status
         scoreLabel_->setString("Score: " + std::to_string(game_->score()));
 
         if (game_->isGameOver())
@@ -201,7 +194,7 @@ void GameScene::updateTexts()
 
 void GameScene::onKeyPressed(EventKeyboard::KeyCode keyCode, Event* event)
 {
-    bool changed = false; //true if this key changed the game
+    bool changed = false;  // true if this key changed the game
 
     switch (keyCode)
     {
@@ -225,26 +218,26 @@ void GameScene::onKeyPressed(EventKeyboard::KeyCode keyCode, Event* event)
             Director::getInstance()->replaceScene(MenuScene::createScene());
             return;
         default:
-            return; //other keys do nothing
+            return;  // other keys do nothing
     }
 
     if (!changed)
     {
-        return; //nothing to draw or save
+        return;  // nothing to draw or save
     }
 
     drawBoard();
 
     if (classic_ == nullptr)
     {
-        //challenges are not saved and not on the leaderboard
-        return; 
+        // challenges are not saved and not on the leaderboard
+        return;
     }
 
     if (game_->isGameOver())
     {
-        Leaderboard::addScore(game_->score()); //only finished games count
-        SaveManager::deleteSave();            //nothing left to continue
+        Leaderboard::addScore(game_->score());  // only finished games count
+        SaveManager::deleteSave();              // nothing left to continue
     }
     else
     {

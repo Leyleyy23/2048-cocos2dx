@@ -1,10 +1,16 @@
 #pragma once
 #include "Board.h"
 
-enum class Direction { Left, Right, Up, Down };
+enum class Direction
+{
+    Left,
+    Right,
+    Up,
+    Down
+};
 
-//everything that classic and challenge mode have in common
-class Game 
+// everything that classic and challenge mode have in common
+class Game
 {
 public:
     virtual ~Game() = default;
@@ -19,7 +25,7 @@ public:
     virtual bool isGameOver() const = 0;
 
 protected:
-//what happens after a valid move
+    // what happens after a valid move
     virtual void onMoved() = 0;
 
     Board board_;

@@ -1,15 +1,13 @@
 #include "LeaderboardScene.h"
+
 #include "GameScene.h"
-#include "SaveManager.h"
 #include "Leaderboard.h"
 #include "MenuScene.h"
+#include "SaveManager.h"
 
 USING_NS_CC;
 
-Scene* LeaderboardScene::createScene()
-{
-    return LeaderboardScene::create();
-}
+Scene* LeaderboardScene::createScene() { return LeaderboardScene::create(); }
 
 bool LeaderboardScene::init()
 {
@@ -31,9 +29,8 @@ bool LeaderboardScene::init()
     //  only one button, back to the menu
     auto backLabel = Label::createWithTTF("Back", "fonts/arial.ttf", 40);
     backLabel->setTextColor(Color4B(119, 110, 101, 255));
-    auto backItem = MenuItemLabel::create(backLabel, [](Ref*) {
-        Director::getInstance()->replaceScene(MenuScene::createScene());
-    });
+    auto backItem = MenuItemLabel::create(
+        backLabel, [](Ref*) { Director::getInstance()->replaceScene(MenuScene::createScene()); });
     auto menu = Menu::create(backItem, nullptr);
     menu->setPosition(Vec2(240, 60));
     this->addChild(menu);

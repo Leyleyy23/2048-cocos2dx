@@ -2,7 +2,7 @@
 
 #include "cocos2d.h"
 
-//shows the best scores of finished classic games
+// shows the best scores of finished classic games
 class LeaderboardScene : public cocos2d::Scene
 {
 public:

@@ -1,5 +1,7 @@
 #include "SaveManager.h"
+
 #include <fstream>
+
 #include "cocos2d.h"
 
 std::string SaveManager::filePath()
@@ -16,13 +18,10 @@ void SaveManager::saveGame(const ClassicGame& game)
 bool SaveManager::loadGame(ClassicGame& game)
 {
     std::ifstream file(filePath());
-    return game.load(file); //also false if the file does not exist
+    return game.load(file);  // also false if the file does not exist
 }
 
-bool SaveManager::hasSave()
-{
-    return cocos2d::FileUtils::getInstance()->isFileExist(filePath());
-}
+bool SaveManager::hasSave() { return cocos2d::FileUtils::getInstance()->isFileExist(filePath()); }
 
 void SaveManager::deleteSave()
 {

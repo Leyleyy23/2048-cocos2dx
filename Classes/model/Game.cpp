@@ -1,14 +1,8 @@
 #include "Game.h"
 
-const Board& Game::board() const
-{
-    return board_;
-}
+const Board& Game::board() const { return board_; }
 
-int Game::score() const
-{
-    return score_;
-}
+int Game::score() const { return score_; }
 
 bool Game::move(Direction direction)
 {
@@ -35,7 +29,7 @@ bool Game::move(Direction direction)
             break;
     }
 
-    //if nothing moved move does not count
+    // if nothing moved move does not count
     if (!result.moved)
     {
         return false;
@@ -44,6 +38,6 @@ bool Game::move(Direction direction)
     score_ += result.score;
 
     onMoved();
-    
+
     return true;
 }

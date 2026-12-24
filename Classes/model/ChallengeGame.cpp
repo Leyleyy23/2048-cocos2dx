@@ -1,9 +1,6 @@
 #include "ChallengeGame.h"
 
-ChallengeGame::ChallengeGame(const Level& level) : level_(level)
-{
-    startNewGame();
-}
+ChallengeGame::ChallengeGame(const Level& level) : level_(level) { startNewGame(); }
 
 void ChallengeGame::startNewGame()
 {
@@ -19,29 +16,12 @@ void ChallengeGame::startNewGame()
     movesUsed_ = 0;
 }
 
-void ChallengeGame::onMoved()
-{
-    ++movesUsed_;
-}
+void ChallengeGame::onMoved() { ++movesUsed_; }
 
-int ChallengeGame::movesLeft() const
-{
-    return level_.moveLimit - movesUsed_;
-}
+int ChallengeGame::movesLeft() const { return level_.moveLimit - movesUsed_; }
 
-const Level& ChallengeGame::level() const
-{
-    return level_;
-}
+const Level& ChallengeGame::level() const { return level_; }
 
-bool ChallengeGame::hasWon() const
-{
-    
-    return board_.maxTile() >= level_.target;
-    
-}
+bool ChallengeGame::hasWon() const { return board_.maxTile() >= level_.target; }
 
-bool ChallengeGame::isGameOver() const
-{
-    return hasWon() || ! board_.canMove() || movesLeft() == 0;
-}
+bool ChallengeGame::isGameOver() const { return hasWon() || !board_.canMove() || movesLeft() == 0; }
