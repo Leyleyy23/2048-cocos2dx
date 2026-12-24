@@ -46,6 +46,25 @@ Scene* GameScene::createContinueScene()
     return scene;
 }
 
+
+Scene* GameScene::createChallengeScene(const Level& level)
+{
+    auto scene = GameScene::create();
+    
+    if (scene != nullptr)
+    {
+        //not a classi cgame
+        scene->classic_ = nullptr;
+
+        scene->challenge_ = new ChallengeGame(level);
+
+        //show challange instead of classic game
+        scene->game_.reset(scene->challenge_);
+        scene->drawBoard();
+    }
+    return scene;
+}
+
 // Print useful error message instead of segfaulting when files are not there.
 static void problemLoading(const char* filename)
 {
@@ -177,22 +196,46 @@ void GameScene::drawBoard()
         }
     }
 
-        scoreLabel_->setString("Score: " + std::to_string(game_->score()));
 
-    if (game_->isGameOver())
+    if (challenge_ != nullptr)
     {
-        statusLabel_->setString("Game over! R: restart, M: menu");
+        // challenge mode target and moves left
+        scoreLabel_->setString("Target: " + std::to_string(challenge_->level().target) +
+                               "   Moves left: " + std::to_string(challenge_->movesLeft()));
+
+    if (challenge_->hasWon())
+    {
+        statusLabel_->setString("Solved! R: again, M: menu");
     }
-    else if (game_->hasWon())
-    {
-        statusLabel_->setString("You reached 2048! Keep going");
+        else if (challenge_->isGameOver())
+        {
+            statusLabel_->setString("Not solved. R: retry, M: menu");
+        }
+        else
+        {
+            statusLabel_->setString("");
+        }
     }
     else
     {
-        statusLabel_->setString("");
+            //classic mode: score and game status
+        scoreLabel_->setString("Score: " + std::to_string(game_->score()));
+
+        if(game_->isGameOver())
+        {
+            statusLabel_->setString("Game over! R: restart, M: menu");
+        }
+        else if ( game_->hasWon())
+        {
+            statusLabel_->setString("You reached 2048! Keep going");
+        }
+
+        else
+        {
+            statusLabel_->setString("");
+        }
     }
 }
-
 
 void GameScene::onKeyPressed(EventKeyboard::KeyCode keyCode, Event* event)
 {
@@ -229,6 +272,12 @@ void GameScene::onKeyPressed(EventKeyboard::KeyCode keyCode, Event* event)
     }
 
     drawBoard();
+
+    if (classic_ == nullptr)
+    {
+        //challenges are not saved and not on the leaderboard
+        return; 
+    }
 
     if (game_->isGameOver())
     {

@@ -2,6 +2,7 @@
 #include "GameScene.h"
 #include "SaveManager.h"
 #include "LeaderboardScene.h"
+#include "model/Level.h"
 
 USING_NS_CC;
 
@@ -25,7 +26,7 @@ bool MenuScene::init()
     auto title = Label::createWithTTF("2048", "fonts/arial.ttf", 80);
 
     title->setTextColor(Color4B(119, 110, 101, 255));
-    title->setPosition(Vec2(240, 480));
+    title->setPosition(Vec2(240, 540));
 
     this->addChild(title);
 
@@ -62,6 +63,18 @@ bool MenuScene::init()
 
 menu->addChild(playItem);
 
+    // one button for each challenge level
+    for (const Level& level : builtInLevels())
+    {
+        auto levelLabel = Label::createWithTTF("Challenge: " + level.name, "fonts/arial.ttf", 40);
+        levelLabel->setTextColor(Color4B(119, 110, 101, 255));
+
+        auto levelItem = MenuItemLabel::create(levelLabel, [level](Ref*) {
+            Director::getInstance()->replaceScene(GameScene::createChallengeScene(level));
+        });
+        menu->addChild(levelItem);
+    }
+
 auto scoresLabel = Label::createWithTTF("Best Scores", "fonts/arial.ttf", 40);
 scoresLabel->setTextColor(Color4B(119, 110, 101, 255));
 
@@ -72,8 +85,8 @@ menu->addChild(scoresItem);
 
 menu->addChild(quitItem);
 
-    menu->alignItemsVerticallyWithPadding(30);
-    menu->setPosition(Vec2(240, 280));
+    menu->alignItemsVerticallyWithPadding(20);
+    menu->setPosition(Vec2(240, 240));
     
     this->addChild(menu);
 
