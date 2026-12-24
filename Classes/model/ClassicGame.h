@@ -1,42 +1,34 @@
 #pragma once 
 #include <random>
-#include "Board.h"
+#include "Game.h"
 #include <iosfwd>
 
-enum class Direction{Left, Right, Up, Down};
+//classic mode: random new tiles goal is 2048
+class ClassicGame : public Game 
+{
+public:
+    ClassicGame();
 
-//classic game: board plus total score
-class ClassicGame{
-    public: 
-        ClassicGame();
+    void startNewGame() override;
+    
+    bool hasWon() const override;
+    bool isGameOver() const override;
 
+     //writes the game as text
+    void save(std::ostream& out) const;
+   
+    //returns false if the text is broken
+    bool load(std::istream& in);
 
-        //empty board , score is 0, random tiles 
-        void startNewGame();
-        //retirns true if something moved 
-        bool move(Direction direction);
+protected:
 
-        //board for reading only
-        const Board& board() const;
-        int score()const;
-        
-        //true when 2048 is reached
-        bool hasWon() const;
-        
-        //true if no more moves possible 
-        bool isGameOver() const;
+    void onMoved() override;
 
-        //writes the game as text
-        void save(std::ostream& out) const;
+private:
 
-        //reads a saved game, returns false if the text is broken
-        bool load(std::istream& in);
+//puts a 2 or 4 into a random empty cell
+    void addRandomTile();
 
-private :
-    void addRandomTile(); 
-
-    Board board_;
-    int score_ = 0;
     bool hasWon_ = false;
     std::mt19937 random_;
 };

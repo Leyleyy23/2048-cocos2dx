@@ -64,6 +64,7 @@ list(APPEND GAME_SOURCE
      Classes/SaveManager.cpp
      Classes/Leaderboard.cpp
      Classes/LeaderboardScene.cpp
+     Classes/model/Game.cpp
      )
 list(APPEND GAME_HEADER
      Classes/AppDelegate.h
@@ -74,6 +75,8 @@ list(APPEND GAME_HEADER
     Classes/SaveManager.h
     Classes/Leaderboard.h
     Classes/LeaderboardScene.h
+    Classes/Level.h
+    Classes/model/Game.cpp
      )
 
 if(ANDROID)

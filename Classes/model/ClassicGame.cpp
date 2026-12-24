@@ -9,16 +9,6 @@ ClassicGame::ClassicGame() : random_(std::random_device{}())
     startNewGame();
 }
 
-const Board& ClassicGame::board() const
-{
-    return board_;
-}
-
-int  ClassicGame::score() const
-{
-    return score_;
-}
-
 bool ClassicGame::hasWon() const
 {
     return hasWon_;
@@ -77,50 +67,6 @@ void ClassicGame::addRandomTile()
     board_.set(cell.first, cell.second, value);
 }
 
-bool ClassicGame::move(Direction direction)
-{
-    MoveResult result;
-
-    switch(direction)
-    {
-        case Direction::Left:
-            result = board_.moveLeft();
-            break;
-           
-            
-        case Direction::Right:
-            result = board_.moveRight();
-            break;
-        
-        case Direction::Up:
-            result = board_.moveUp();
-            break;
-        
-        case Direction::Down:
-            result = board_.moveDown();
-            break;    
-    }
-
-    //if nothing moved , no new tile
-    if(!result.moved) 
-    {
-        return false;
-    }
-
-    score_ += result.score;
-
-    //reaching 2048 win the game
-    if (board_.maxTile() >= 2048)
-    {
-        hasWon_ = true;
-    }
-
-
-    addRandomTile();
-
-
-    return true;
-}
 
 void ClassicGame::save(std::ostream& out) const
 {
@@ -171,4 +117,13 @@ bool ClassicGame::load(std::istream& in)
     score_ = score;
     hasWon_ = won;
     return true;
+}
+
+void ClassicGame::onMoved()
+{
+    if (board_.maxTile() >= 2048)
+    {
+        hasWon_ = true;
+    }
+    addRandomTile();
 }
