@@ -17,7 +17,7 @@ MenuItemLabel* createButton(const std::string& text, const ccMenuCallback& actio
     label->setTextColor(Color4B(119, 110, 101, 255));
     return MenuItemLabel::create(label, action);
 }
-}
+}  // namespace
 
 Scene* MenuScene::createScene() { return MenuScene::create(); }
 
@@ -39,10 +39,9 @@ bool MenuScene::init()
 
     this->addChild(title);
 
-     // play button: opens the game
-    auto playItem = createButton("Play", [](Ref*) {
-        Director::getInstance()->replaceScene(GameScene::createScene());
-    });
+    // play button: opens the game
+    auto playItem = createButton(
+        "Play", [](Ref*) { Director::getInstance()->replaceScene(GameScene::createScene()); });
 
     // Quit button closes the program
     auto quitItem = createButton("Quit", [](Ref*) { Director::getInstance()->end(); });
@@ -52,9 +51,9 @@ bool MenuScene::init()
     // Continue button: only if there is a saved game
     if (SaveManager::hasSave())
     {
-        auto continueItem = createButton("Continue", [](Ref*) {
-            Director::getInstance()->replaceScene(GameScene::createContinueScene());
-        });
+        auto continueItem = createButton(
+            "Continue",
+            [](Ref*) { Director::getInstance()->replaceScene(GameScene::createContinueScene()); });
         menu->addChild(continueItem);
     }
 
@@ -63,16 +62,16 @@ bool MenuScene::init()
     // one button for each challenge level
     for (const Level& level : builtInLevels())
     {
-        auto levelItem = createButton("Challenge: " + level.name, [level](Ref*) {
-            Director::getInstance()->replaceScene(GameScene::createChallengeScene(level));
-        });
+        auto levelItem = createButton(
+            "Challenge: " + level.name, [level](Ref*)
+            { Director::getInstance()->replaceScene(GameScene::createChallengeScene(level)); });
         menu->addChild(levelItem);
     }
 
     // Best Scores button: opens the leaderboard
-    auto scoresItem = createButton("Best Scores", [](Ref*) {
-        Director::getInstance()->replaceScene(LeaderboardScene::createScene());
-    });
+    auto scoresItem =
+        createButton("Best Scores", [](Ref*)
+                     { Director::getInstance()->replaceScene(LeaderboardScene::createScene()); });
     menu->addChild(scoresItem);
 
     menu->addChild(quitItem);
