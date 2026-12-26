@@ -58,6 +58,8 @@ libraries need but newer Ubuntu versions no longer provide.
 
 ## Run
 
+The submitted executable needs the packages from step 1 of the build section.
+
 ```bash
 cd bin/Game2048
 ./Game2048
