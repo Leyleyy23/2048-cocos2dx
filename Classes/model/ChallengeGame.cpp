@@ -14,9 +14,22 @@ void ChallengeGame::startNewGame()
     }
     score_ = 0;
     movesUsed_ = 0;
+    clearUndo();
 }
 
 void ChallengeGame::onMoved() { ++movesUsed_; }
+
+void ChallengeGame::rememberState()
+{
+    Game::rememberState();  // board and score
+    previousMovesUsed_ = movesUsed_;
+}
+
+void ChallengeGame::restoreState()
+{
+    Game::restoreState();
+    movesUsed_ = previousMovesUsed_;
+}
 
 int ChallengeGame::movesLeft() const { return level_.moveLimit - movesUsed_; }
 
@@ -24,4 +37,7 @@ const Level& ChallengeGame::level() const { return level_; }
 
 bool ChallengeGame::hasWon() const { return board_.maxTile() >= level_.target; }
 
-bool ChallengeGame::isGameOver() const { return hasWon() || !board_.canMove() || movesLeft() == 0; }
+bool ChallengeGame::isGameOver() const
+{
+    return hasWon() || !board_.canMove() || movesLeft() == 0;
+}

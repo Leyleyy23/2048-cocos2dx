@@ -17,8 +17,11 @@ public:
 
 protected:
     void onMoved() override;
+    void rememberState() override;
+    void restoreState() override;
 
 private:
     Level level_;
     int movesUsed_ = 0;
+    int previousMovesUsed_ = 0;
 };

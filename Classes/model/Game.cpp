@@ -12,32 +12,60 @@ bool Game::move(Direction direction)
     }
 
     MoveResult result;
+    Board next = board_;  // tryingh the move on a copy first
 
     switch (direction)
     {
         case Direction::Left:
-            result = board_.moveLeft();
+            result = next.moveLeft();
             break;
         case Direction::Right:
-            result = board_.moveRight();
+            result = next.moveRight();
             break;
         case Direction::Up:
-            result = board_.moveUp();
+            result = next.moveUp();
             break;
         case Direction::Down:
-            result = board_.moveDown();
+            result = next.moveDown();
             break;
     }
 
-    // if nothing moved move does not count
+    // if nothing moved the move doesnt count
     if (!result.moved)
     {
         return false;
     }
 
+    rememberState(); // old state, before anything changes
+    canUndo_ = true;
+
+    board_ = next;
     score_ += result.score;
-
-    onMoved();
-
+    onMoved(); 
     return true;
 }
+
+bool Game::undo()
+{
+    if (!canUndo_ || isGameOver())
+    {
+        return false;
+    }
+    restoreState();
+    canUndo_ = false;  // only one step back
+    return true;
+}
+
+void Game::rememberState()
+{
+    previousBoard_ = board_;
+    previousScore_ = score_;
+}
+
+void Game::restoreState()
+{
+    board_ = previousBoard_;
+    score_ = previousScore_;
+}
+
+void Game::clearUndo() { canUndo_ = false; }

@@ -88,7 +88,7 @@ bool GameScene::init()
 
     //  hint for the keys below the board
     auto hintLabel =
-        Label::createWithTTF("Arrows: move   R: restart   M: menu", "fonts/arial.ttf", 18);
+        Label::createWithTTF("Arrows: move   U: undo   R: restart   M: menu", "fonts/arial.ttf", 18);
 
     hintLabel->setTextColor(Color4B(119, 110, 101, 255));
     hintLabel->setPosition(Vec2(240, 45));
@@ -213,6 +213,9 @@ void GameScene::onKeyPressed(EventKeyboard::KeyCode keyCode, Event* event)
         case EventKeyboard::KeyCode::KEY_R:
             game_->startNewGame();
             changed = true;
+            break;
+        case EventKeyboard::KeyCode::KEY_U:
+            changed = game_->undo();
             break;
         case EventKeyboard::KeyCode::KEY_M:
             Director::getInstance()->replaceScene(MenuScene::createScene());
