@@ -37,7 +37,4 @@ const Level& ChallengeGame::level() const { return level_; }
 
 bool ChallengeGame::hasWon() const { return board_.maxTile() >= level_.target; }
 
-bool ChallengeGame::isGameOver() const
-{
-    return hasWon() || !board_.canMove() || movesLeft() == 0;
-}
+bool ChallengeGame::isGameOver() const { return hasWon() || !board_.canMove() || movesLeft() == 0; }

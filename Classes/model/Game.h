@@ -1,7 +1,13 @@
 #pragma once
 #include "Board.h"
 
-enum class Direction { Left, Right, Up, Down };
+enum class Direction
+{
+    Left,
+    Right,
+    Up,
+    Down
+};
 
 // everything that classic and challenge mode have in common
 class Game
@@ -10,7 +16,7 @@ public:
     virtual ~Game() = default;
 
     // returns true if something moved
-    bool move(Direction direction); 
+    bool move(Direction direction);
     // takes back the last move, false if not possible
     bool undo();
 
@@ -22,13 +28,13 @@ public:
     virtual bool isGameOver() const = 0;
 
 protected:
-// what happens after a valid move
-    virtual void onMoved() = 0; 
+    // what happens after a valid move
+    virtual void onMoved() = 0;
 
     // stores everything undo needs
-    virtual void rememberState(); 
+    virtual void rememberState();
     // brings it back
-    virtual void restoreState(); 
+    virtual void restoreState();
     void clearUndo();
 
     Board board_;

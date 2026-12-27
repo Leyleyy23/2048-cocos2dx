@@ -72,6 +72,7 @@ cd bin/Game2048
 | Arrow keys | Move the tiles |
 | R | Restart the game or level |
 | M | Back to the menu |
+| U | Undo the last move |
 | Mouse | Click the menu buttons |
 
 

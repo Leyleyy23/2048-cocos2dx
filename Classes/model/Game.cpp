@@ -36,12 +36,12 @@ bool Game::move(Direction direction)
         return false;
     }
 
-    rememberState(); // old state, before anything changes
+    rememberState();  // old state, before anything changes
     canUndo_ = true;
 
     board_ = next;
     score_ += result.score;
-    onMoved(); 
+    onMoved();
     return true;
 }
 
